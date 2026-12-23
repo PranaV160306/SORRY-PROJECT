@@ -5,8 +5,8 @@
 <main class="experience theme-{{ details.mood }}" data-motion-page="card" data-kind="{{ kind }}" style="--art-light: {{ greeting.colors[2] }}; --art-mid: {{ greeting.colors[0] }}; --art-ink: {{ greeting.colors[1] }}">
   <div class="ambient" aria-hidden="true"><i>✦</i><i>♥</i><i>✧</i><i>♥</i><i>✦</i></div>
   <header class="card-header">
-    <a class="brand" href="/"><span class="brand-mark">♥</span> Cardify💌</a>
-    <button class="quiet" id="share" type="button">Copy link ↗</button>
+    <div class="brand"><span class="brand-mark">♥</span> Cardify💌</div>
+    {% if preview %}<button class="quiet" id="share" type="button">Copy link ↗</button>{% endif %}
   </header>
   <div class="story-shell">
     <div class="progress" aria-label="Card progress">

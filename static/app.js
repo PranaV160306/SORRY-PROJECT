@@ -60,12 +60,15 @@ if (scenes.length) {
     clearTimeout(timer);
     timer = setTimeout(() => { toast.hidden = true; }, 3000);
   }
-  document.querySelector("#share").addEventListener("click", async () => {
+  const share = document.querySelector("#share");
+  share?.addEventListener("click", async () => {
+    const shareUrl = new URL(window.location.href);
+    shareUrl.searchParams.delete("preview");
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(shareUrl.toString());
       notice("Link copied. Ready to share.");
     } catch {
-      window.prompt("Copy this card link:", window.location.href);
+      window.prompt("Copy this card link:", shareUrl.toString());
     }
   });
 }

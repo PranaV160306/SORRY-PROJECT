@@ -58,7 +58,7 @@ def card():
         "time": event_time(request.args.get("event_time")),
         "venue": clean(request.args.get("event_venue"), 160),
     }
-    return render_template("card.html", details=details, kind=kind, greeting=GREETINGS[kind], event=event)
+    return render_template("card.html", details=details, kind=kind, greeting=GREETINGS[kind], event=event, preview=request.args.get("preview") == "1")
 
 
 if __name__ == "__main__":

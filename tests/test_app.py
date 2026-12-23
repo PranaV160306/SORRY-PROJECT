@@ -67,6 +67,16 @@ class GreetingCollectionTests(unittest.TestCase):
         for text in ("Garden Party", "June 12, 2027", "6:30 PM", "Garden Hall"):
             self.assertIn(text, page)
 
+    def test_shared_card_is_view_only(self):
+        shared = self.client.get("/card?type=birthday").get_data(as_text=True)
+        preview = self.client.get("/card?type=birthday&preview=1").get_data(as_text=True)
+        self.assertNotIn('id="share"', shared)
+        self.assertNotIn('<a ', shared)
+        self.assertNotIn("Create a card", shared)
+        self.assertIn('id="share"', preview)
+        creator = self.client.get("/create").get_data(as_text=True)
+        self.assertIn('name="preview" value="1"', creator)
+
     def test_unknown_greeting_falls_back(self):
         page = self.client.get("/card?type=unknown").get_data(as_text=True)
         self.assertIn('data-kind="apology"', page)

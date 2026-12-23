@@ -17,6 +17,7 @@
     <form id="creator" class="form-card" action="{{ url_for('card') }}" method="get">
       <div class="eyebrow">01 / PERSONALIZE</div>
       <input type="hidden" name="type" value="{{ selected }}">
+      <input type="hidden" name="preview" value="1">
       <h2>Create your card</h2>
       <p class="selected-greeting">Selected · {{ greetings[selected].name }} <a href="{{ url_for('studio') }}#collection">Change design</a></p>
       <label for="recipient">Their name</label>
