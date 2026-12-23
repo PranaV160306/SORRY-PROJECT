@@ -1,6 +1,6 @@
 # Pranav's trial run
 
-A personalized apology card maker built with Python Flask, HTML, CSS and JavaScript. Create a five-page animated experience with a recipient, sender, optional letter and one of three color palettes.
+A personalized greeting card maker built with Python Flask, HTML, CSS and JavaScript. Choose an apology, birthday, love, proposal, congratulations, thank-you or anniversary card. Each opens a five-part animated story with a recipient, sender, optional letter and one of three color palettes.
 
 ## Run locally
 
@@ -29,6 +29,7 @@ Vercel's Flask guide is at https://vercel.com/docs/frameworks/backend/flask.
 
 ## How it works
 
+- The home page displays the full greeting collection. Choose a design to open its personalized creator at `/create`.
 - The creator opens a personalized card at `/card`.
 - Five chapters lead to a letter. Use Continue, Back, the progress indicators or arrow keys to navigate.
 - The default letter is used if the creator leaves the letter blank.
@@ -47,6 +48,7 @@ python -m unittest discover -s tests
 ## Files
 
 - `app.py` — Flask routes and input handling
+- `greetings.py` — greeting collection and chapter text
 - `templates/` — creator and card pages
 - `static/` — responsive styles and interactions
 - `tests/` — route and rendering tests

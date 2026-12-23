@@ -9,7 +9,7 @@ class CardTests(unittest.TestCase):
     def test_studio(self):
         response = self.client.get("/")
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"Create your card", response.data)
+        self.assertIn(b"Explore the collection", response.data)
 
     def test_personalized_card(self):
         response = self.client.get("/card", query_string={
@@ -32,6 +32,33 @@ class CardTests(unittest.TestCase):
         for path in ("/static/style.css", "/static/app.js"):
             with self.client.get(path) as response:
                 self.assertEqual(response.status_code, 200)
+
+class GreetingCollectionTests(unittest.TestCase):
+    def setUp(self):
+        self.client = app.test_client()
+
+    def test_collection_and_greeting_stories(self):
+        from greetings import GREETINGS
+        home = self.client.get("/").get_data(as_text=True)
+        self.assertEqual(home.count('class="home-card"'), len(GREETINGS))
+        self.assertGreaterEqual(len(GREETINGS), 6)
+        for key, greeting in GREETINGS.items():
+            with self.subTest(kind=key):
+                selected = self.client.get("/create", query_string={"type": key}).get_data(as_text=True)
+                self.assertIn(f'name="type" value="{key}"', selected)
+                self.assertIn(f'/create?type={key}', home)
+                response = self.client.get("/card", query_string={"type": key, "to": "Alex", "from": "Sam"})
+                page = response.get_data(as_text=True)
+                self.assertEqual(response.status_code, 200)
+                self.assertIn(f'data-kind="{key}"', page)
+                self.assertEqual(page.count("data-scene="), 5)
+                self.assertIn("Alex", page)
+                if key != "apology":
+                    self.assertIn(greeting["letter"], page)
+
+    def test_unknown_greeting_falls_back(self):
+        page = self.client.get("/card?type=unknown").get_data(as_text=True)
+        self.assertIn('data-kind="apology"', page)
 
 
 if __name__ == "__main__":

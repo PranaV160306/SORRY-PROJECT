@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Create a card · Pranav's trial run{% endblock %}
+{% from "art.html" import art %}
+{% block body %}
+<main class="create-page">
+  <header class="site-header">
+    <a class="site-brand" href="{{ url_for('studio') }}"><span class="logo-symbol" aria-hidden="true">✳</span><span>Pranav's trial run</span></a>
+    <a class="header-link" href="{{ url_for('studio') }}#collection">← All cards</a>
+  </header>
+  <div class="create-layout">
+    <section class="create-preview" data-kind="{{ selected }}" style="--art-light: {{ greetings[selected].colors[2] }}; --art-mid: {{ greetings[selected].colors[0] }}; --art-ink: {{ greetings[selected].colors[1] }}">
+      <div class="eyeline">YOUR CHOSEN DESIGN</div>
+      <div class="create-art">{{ art(greetings[selected].symbol) }}</div>
+      <h1>{{ greetings[selected].name }}</h1>
+      <p>{{ greetings[selected].tag }} · 5 animated chapters</p>
+    </section>
+    <form id="creator" class="form-card" action="{{ url_for('card') }}" method="get">
+      <div class="eyebrow">01 / PERSONALIZE</div>
+      <input type="hidden" name="type" value="{{ selected }}">
+      <h2>Create your card</h2>
+      <p class="selected-greeting">Selected · {{ greetings[selected].name }} <a href="{{ url_for('studio') }}#collection">Change design</a></p>
+      <label for="recipient">Their name</label>
+      <input id="recipient" name="to" maxlength="40" placeholder="e.g. Alex" required autocomplete="off">
+      <label for="sender">Your name</label>
+      <input id="sender" name="from" maxlength="40" placeholder="e.g. Sam" required autocomplete="off">
+      <label for="message">Your letter <span class="optional">optional</span></label>
+      <textarea id="message" name="message" maxlength="600" rows="4" placeholder="Write what you want them to know..."></textarea>
+      <fieldset>
+        <legend>Card colors</legend>
+        <div class="swatches">
+          <label class="swatch rose"><input type="radio" name="mood" value="rose" checked><span></span>Rose</label>
+          <label class="swatch lavender"><input type="radio" name="mood" value="lavender"><span></span>Lavender</label>
+          <label class="swatch dawn"><input type="radio" name="mood" value="dawn"><span></span>Dawn</label>
+        </div>
+      </fieldset>
+      <button class="primary" type="submit">Create animated card <span>→</span></button>
+      <p class="hint">Your card is shared through a link. Anyone with the link can read it.</p>
+    </form>
+  </div>
+</main>
+{% endblock %}

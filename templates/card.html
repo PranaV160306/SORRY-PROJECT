@@ -1,7 +1,8 @@
 {% extends "base.html" %}
-{% block title %}A little apology · Pranav's trial run{% endblock %}
+{% from 'art.html' import art %}
+{% block title %}{{ greeting.name }} · Pranav's trial run{% endblock %}
 {% block body %}
-<main class="experience theme-{{ details.mood }}" data-motion-page="card">
+<main class="experience theme-{{ details.mood }}" data-motion-page="card" data-kind="{{ kind }}" style="--art-light: {{ greeting.colors[2] }}; --art-mid: {{ greeting.colors[0] }}; --art-ink: {{ greeting.colors[1] }}">
   <div class="ambient" aria-hidden="true"><i>✦</i><i>♥</i><i>✧</i><i>♥</i><i>✦</i></div>
   <header class="card-header">
     <a class="brand" href="/"><span class="brand-mark">♥</span> Pranav's trial run</a>
@@ -12,6 +13,7 @@
       {% for i in range(5) %}<button type="button" class="step-dot" data-step="{{ i }}" aria-label="Go to page {{ i + 1 }}"></button>{% endfor %}
     </div>
     <div class="story-card">
+      {% if kind == "apology" %}
       <section class="scene active" data-scene="0">
         <div class="scene-art heart-art" aria-hidden="true"><span class="spark a">✦</span><span class="big-heart">♥</span><span class="spark b">✧</span></div>
         <div class="eyebrow">CHAPTER 01 · A MOMENT</div>
@@ -45,6 +47,26 @@
           <p class="signature">With care,<br>{{ details.sender }}</p>
         </div>
       </section>
+      {% else %}
+      {% for label, first, emphasis, description in greeting.chapters %}
+      <section class="scene{% if loop.first %} active{% endif %}" data-scene="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
+        <div class="scene-art greeting-illustration">{{ art(greeting.symbol) }}</div>
+        <div class="eyebrow">CHAPTER 0{{ loop.index }} · {{ label }}</div>
+        {% if loop.first %}<h1>{{ first }} <em>{{ emphasis }}</em></h1>
+        {% else %}<h2>{{ first }} <em>{{ emphasis }}</em></h2>{% endif %}
+        <p>{{ description }}</p>
+      </section>
+      {% endfor %}
+      <section class="scene letter-scene" data-scene="4" hidden>
+        <div class="eyebrow">CHAPTER 05 · YOUR LETTER</div>
+        <h2>A letter for <em>{{ details.recipient }}.</em></h2>
+        <div class="letter">
+          <p>Dear {{ details.recipient }},</p>
+          <p class="letter-message">{{ details.message or greeting.letter }}</p>
+          <p class="signature">With care,<br>{{ details.sender }}</p>
+        </div>
+      </section>
+      {% endif %}
     </div>
     <nav class="story-nav" aria-label="Card navigation">
       <button class="quiet" id="back" type="button" disabled>← Back</button>
