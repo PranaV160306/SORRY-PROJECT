@@ -649,3 +649,16 @@ body:has(.home-page), body:has(.create-page) { background: #f7f4ef }
   .home-section-heading { flex-direction: row; align-items: end }
   .home-card-art { height: 155px }
 }
+
+[data-kind="invitation"] .art-object { animation: ticket-float 3s ease-in-out infinite }
+@keyframes ticket-float {
+  0%, 100% { transform: translateY(0) rotate(-3deg) }
+  50% { transform: translateY(-7px) rotate(3deg) }
+}
+.form-card .event-fields { border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px 15px; margin: 14px 0 4px }
+.event-fields legend { padding: 0 6px; margin: 0; color: var(--accent) }
+.event-fields label { display: block; font-size: 13px; font-weight: 700; margin: 9px 0 6px }
+.event-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px }
+.event-field-row > div { min-width: 0 }
+.event-details { display: grid; gap: 6px; max-width: 420px; margin: 18px auto 0; padding: 16px; border: 1px solid var(--line); border-radius: 15px; background: var(--paper); color: var(--muted); overflow-wrap: anywhere }
+.event-details strong { color: var(--accent); font: 400 25px Georgia, serif }

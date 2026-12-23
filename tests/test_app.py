@@ -56,6 +56,17 @@ class GreetingCollectionTests(unittest.TestCase):
                 if key != "apology":
                     self.assertIn(greeting["letter"], page)
 
+    def test_invitation_event_details(self):
+        creator = self.client.get("/create?type=invitation").get_data(as_text=True)
+        self.assertIn('name="event_date"', creator)
+        page = self.client.get("/card", query_string={
+            "type": "invitation", "event_name": "Garden Party",
+            "event_date": "2027-06-12", "event_time": "18:30",
+            "event_venue": "Garden Hall",
+        }).get_data(as_text=True)
+        for text in ("Garden Party", "June 12, 2027", "6:30 PM", "Garden Hall"):
+            self.assertIn(text, page)
+
     def test_unknown_greeting_falls_back(self):
         page = self.client.get("/card?type=unknown").get_data(as_text=True)
         self.assertIn('data-kind="apology"', page)

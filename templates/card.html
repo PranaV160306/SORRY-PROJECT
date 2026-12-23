@@ -55,6 +55,14 @@
         {% if loop.first %}<h1>{{ first }} <em>{{ emphasis }}</em></h1>
         {% else %}<h2>{{ first }} <em>{{ emphasis }}</em></h2>{% endif %}
         <p>{{ description }}</p>
+        {% if kind == "invitation" and loop.index0 == 2 %}
+        <div class="event-details">
+          {% if event.name %}<strong>{{ event.name }}</strong>{% endif %}
+          {% if event.date %}<span>◷ &nbsp;{{ event.date }}</span>{% endif %}
+          {% if event.time %}<span>◴ &nbsp;{{ event.time }}</span>{% endif %}
+          {% if event.venue %}<span>⌖ &nbsp;{{ event.venue }}</span>{% endif %}
+        </div>
+        {% endif %}
       </section>
       {% endfor %}
       <section class="scene letter-scene" data-scene="4" hidden>
@@ -63,6 +71,7 @@
         <div class="letter">
           <p>Dear {{ details.recipient }},</p>
           <p class="letter-message">{{ details.message or greeting.letter }}</p>
+          {% if kind == "invitation" and event.name %}<p class="signature">{{ event.name }}</p>{% endif %}
           <p class="signature">With care,<br>{{ details.sender }}</p>
         </div>
       </section>

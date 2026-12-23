@@ -1,4 +1,6 @@
 """A small, stateless personalized apology card studio."""
+from datetime import date, time
+
 from flask import Flask, render_template, request
 
 from greetings import GREETINGS
@@ -23,6 +25,20 @@ def create():
     return render_template("create.html", greetings=GREETINGS, selected=selected)
 
 
+def event_date(value):
+    try:
+        return date.fromisoformat(value).strftime("%A, %B %d, %Y")
+    except (TypeError, ValueError):
+        return ""
+
+
+def event_time(value):
+    try:
+        return time.fromisoformat(value).strftime("%I:%M %p").lstrip("0")
+    except (TypeError, ValueError):
+        return ""
+
+
 @app.get("/card")
 def card():
     details = {
@@ -36,7 +52,13 @@ def card():
     kind = request.args.get("type", "apology")
     if kind not in GREETINGS:
         kind = "apology"
-    return render_template("card.html", details=details, kind=kind, greeting=GREETINGS[kind])
+    event = {
+        "name": clean(request.args.get("event_name"), 80),
+        "date": event_date(request.args.get("event_date")),
+        "time": event_time(request.args.get("event_time")),
+        "venue": clean(request.args.get("event_venue"), 160),
+    }
+    return render_template("card.html", details=details, kind=kind, greeting=GREETINGS[kind], event=event)
 
 
 if __name__ == "__main__":

@@ -71,4 +71,15 @@ GREETINGS = {
         ],
         "letter": "Happy anniversary! Thank you for every memory we’ve made together. I love sharing this journey with you and look forward to all the moments ahead.",
     },
+    "invitation": {
+        "name": "Invitation", "tag": "Invite someone to your event", "symbol": "ticket",
+        "colors": ["#a8e4d8", "#287b77", "#e0faf1"],
+        "chapters": [
+            ("THE INVITATION", "You’re", "invited!", "I’d love for you to join me for a special occasion."),
+            ("THE OCCASION", "A moment", "to share.", "It would mean so much to have you there."),
+            ("SAVE THE DATE", "The event", "details.", "Here’s everything you need to know."),
+            ("SEE YOU THERE", "Hope to", "see you!", "Looking forward to making a lovely memory together."),
+        ],
+        "letter": "I’d love for you to join me for this special occasion. I hope you can make it!",
+    },
 }

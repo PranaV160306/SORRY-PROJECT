@@ -23,6 +23,19 @@
       <input id="recipient" name="to" maxlength="40" placeholder="e.g. Alex" required autocomplete="off">
       <label for="sender">Your name</label>
       <input id="sender" name="from" maxlength="40" placeholder="e.g. Sam" required autocomplete="off">
+      {% if selected == "invitation" %}
+      <fieldset class="event-fields">
+        <legend>Event details</legend>
+        <label for="event-name">Event name</label>
+        <input id="event-name" name="event_name" maxlength="80" placeholder="e.g. Birthday party" required>
+        <div class="event-field-row">
+          <div><label for="event-date">Date</label><input id="event-date" name="event_date" type="date" required></div>
+          <div><label for="event-time">Time</label><input id="event-time" name="event_time" type="time" required></div>
+        </div>
+        <label for="event-venue">Location or meeting link</label>
+        <input id="event-venue" name="event_venue" maxlength="160" placeholder="e.g. Garden Hall" required>
+      </fieldset>
+      {% endif %}
       <label for="message">Your letter <span class="optional">optional</span></label>
       <textarea id="message" name="message" maxlength="600" rows="4" placeholder="Write what you want them to know..."></textarea>
       <fieldset>
