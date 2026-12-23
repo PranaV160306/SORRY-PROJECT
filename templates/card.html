@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}A little apology · Pranav's trial run{% endblock %}
+{% block body %}
+<main class="experience theme-{{ details.mood }}" data-motion-page="card">
+  <div class="ambient" aria-hidden="true"><i>✦</i><i>♥</i><i>✧</i><i>♥</i><i>✦</i></div>
+  <header class="card-header">
+    <a class="brand" href="/"><span class="brand-mark">♥</span> Pranav's trial run</a>
+    <button class="quiet" id="share" type="button">Copy link ↗</button>
+  </header>
+  <div class="story-shell">
+    <div class="progress" aria-label="Card progress">
+      {% for i in range(5) %}<button type="button" class="step-dot" data-step="{{ i }}" aria-label="Go to page {{ i + 1 }}"></button>{% endfor %}
+    </div>
+    <div class="story-card">
+      <section class="scene active" data-scene="0">
+        <div class="scene-art heart-art" aria-hidden="true"><span class="spark a">✦</span><span class="big-heart">♥</span><span class="spark b">✧</span></div>
+        <div class="eyebrow">CHAPTER 01 · A MOMENT</div>
+        <h1>Hey, <em>{{ details.recipient }}.</em></h1>
+        <p>I made this little space for you. There’s something I want to say.</p>
+      </section>
+      <section class="scene" data-scene="1" hidden>
+        <div class="scene-art" aria-hidden="true"><svg viewBox="0 0 200 140" class="illustration"><path d="M100 119 C52 91 31 68 43 42 C55 15 86 25 100 45 C115 24 146 15 158 42 C170 68 148 91 100 119Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3"/><path d="M104 38 L88 61 108 74 92 96 100 119" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/></svg></div>
+        <div class="eyebrow">CHAPTER 02 · HONESTY</div>
+        <h2>I’m <em>sorry.</em></h2>
+        <p>I know my actions may have hurt you. I take responsibility, and I regret the pain I caused.</p>
+      </section>
+      <section class="scene" data-scene="2" hidden>
+        <div class="scene-art" aria-hidden="true"><svg viewBox="0 0 200 140" class="illustration"><path d="M100 130 Q95 83 106 52 M101 104 Q72 82 58 92 Q71 113 101 111 M101 94 Q130 71 145 79 Q133 100 101 102" fill="none" stroke="#65816d" stroke-width="4" stroke-linecap="round"/><g fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"><ellipse cx="105" cy="31" rx="13" ry="22"/><ellipse cx="105" cy="65" rx="13" ry="22"/><ellipse cx="87" cy="48" rx="22" ry="13"/><ellipse cx="123" cy="48" rx="22" ry="13"/><circle cx="105" cy="48" r="11" fill="#eab968"/></g></svg></div>
+        <div class="eyebrow">CHAPTER 03 · REFLECTION</div>
+        <h2>You <em>matter.</em></h2>
+        <p>Your feelings deserve care and respect. I’m listening, and I want to learn from this.</p>
+      </section>
+      <section class="scene" data-scene="3" hidden>
+        <div class="scene-art" aria-hidden="true"><svg viewBox="0 0 200 140" class="illustration"><path d="M25 116 Q100 5 175 116" fill="none" stroke="var(--accent-soft)" stroke-width="17" stroke-linecap="round"/><path d="M38 116 Q100 28 162 116" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/><g fill="var(--accent)"><path d="M100 11l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><circle cx="36" cy="61" r="3"/><circle cx="164" cy="54" r="4"/></g></svg></div>
+        <div class="eyebrow">CHAPTER 04 · LOOKING AHEAD</div>
+        <h2>Take your <em>time.</em></h2>
+        <p>You don’t owe me an immediate answer. I’ll respect your space and work on doing better.</p>
+      </section>
+      <section class="scene letter-scene" data-scene="4" hidden>
+        <div class="eyebrow">CHAPTER 05 · YOUR LETTER</div>
+        <h2>A letter for <em>{{ details.recipient }}.</em></h2>
+        <div class="letter">
+          <p>Dear {{ details.recipient }},</p>
+          <p class="letter-message">{{ details.message or "I’m sorry for hurting you. I’ve been thinking about what happened, and I wish I had handled things with more care. I value you and your feelings. I’ll give you the space you need, and I hope to show through my actions that I can do better." }}</p>
+          <p class="signature">With care,<br>{{ details.sender }}</p>
+        </div>
+      </section>
+    </div>
+    <nav class="story-nav" aria-label="Card navigation">
+      <button class="quiet" id="back" type="button" disabled>← Back</button>
+      <span id="page-count" aria-live="polite">01 / 05</span>
+      <button class="primary" id="next" type="button">Continue →</button>
+    </nav>
+  </div>
+  <div id="toast" role="status" class="toast" hidden></div>
+</main>
+{% endblock %}

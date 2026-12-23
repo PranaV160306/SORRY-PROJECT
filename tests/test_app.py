@@ -1,0 +1,38 @@
+import unittest
+from app import app
+
+
+class CardTests(unittest.TestCase):
+    def setUp(self):
+        self.client = app.test_client()
+
+    def test_studio(self):
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Create your card", response.data)
+
+    def test_personalized_card(self):
+        response = self.client.get("/card", query_string={
+            "to": "Alex", "from": "Sam", "message": "I am sorry.\nI will listen.", "mood": "lavender"
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"theme-lavender", response.data)
+        self.assertIn(b"Alex", response.data)
+        self.assertIn(b"Sam", response.data)
+        self.assertEqual(response.data.count(b"data-scene="), 5)
+
+    def test_defaults_and_escaping(self):
+        response = self.client.get("/card", query_string={"to": "<script>alert(1)</script>", "mood": "other"})
+        self.assertIn(b"&lt;script&gt;", response.data)
+        self.assertNotIn(b"<script>alert", response.data)
+        self.assertIn(b"theme-rose", response.data)
+        self.assertEqual(self.client.get("/card").status_code, 200)
+
+    def test_assets(self):
+        for path in ("/static/style.css", "/static/app.js"):
+            with self.client.get(path) as response:
+                self.assertEqual(response.status_code, 200)
+
+
+if __name__ == "__main__":
+    unittest.main()
