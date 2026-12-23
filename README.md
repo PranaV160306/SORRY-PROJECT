@@ -1,4 +1,4 @@
-# Pranav's trial run
+# Cardify💌
 
 A personalized greeting card maker built with Python Flask, HTML, CSS and JavaScript. Choose an apology, birthday, love, proposal, congratulations, thank-you or anniversary card. Each opens a five-part animated story with a recipient, sender, optional letter and one of three color palettes.
 

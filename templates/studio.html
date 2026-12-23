@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% from "art.html" import art %}
-{% block title %}Greeting Card Studio · Pranav's trial run{% endblock %}
+{% block title %}Greeting Card Studio · Cardify💌{% endblock %}
 {% block body %}
 <main class="home-page">
   <header class="site-header">
-    <a class="site-brand" href="{{ url_for('studio') }}"><span class="logo-symbol" aria-hidden="true">✳</span><span>Pranav's trial run</span></a>
+    <a class="site-brand" href="{{ url_for('studio') }}"><span class="logo-symbol" aria-hidden="true">✳</span><span>Cardify💌</span></a>
     <nav class="site-nav" aria-label="Main navigation">
       <a class="header-link" href="#collection">Explore cards</a>
       <a class="header-cta" href="{{ url_for('create') }}">Create a card <span aria-hidden="true">↗</span></a>
@@ -55,6 +55,6 @@
       {% endfor %}
     </div>
   </section>
-  <footer class="home-footer"><span>✳ &nbsp; Pranav's trial run</span><span>Made for meaningful moments</span></footer>
+  <footer class="home-footer"><span>✳ &nbsp; Cardify💌</span><span>Made for meaningful moments</span></footer>
 </main>
 {% endblock %}
